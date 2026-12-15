@@ -65,39 +65,60 @@
     }
     .movie-card {
       background: var(--card);
-      border-radius: 12px;
+      border-radius: 13px;
       box-shadow: 0 2px 12px #0004;
-      padding: 1.2rem;
+      padding: 1.1rem 1.1rem 1.6rem 1.1rem;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       cursor: pointer;
-      transition: transform 0.16s, box-shadow 0.16s;
-      min-height: 180px;
+      min-height: 280px;
       border: 2px solid transparent;
+      transition: transform 0.33s cubic-bezier(.77,0,.18,1.01), box-shadow 0.16s;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
     }
-    .movie-card:hover, .movie-card.active {
-      transform: translateY(-7px) scale(1.025);
-      box-shadow: 0 8px 32px #e6242945;
+    .movie-card:hover, .movie-card:focus, .movie-card.active {
+      transform: translateY(-9px) scale(1.035) rotate(-1.3deg);
+      box-shadow: 0 8px 38px #e6242945, 0 2px 18px #111b;
       border: 2px solid var(--primary);
       z-index: 2;
     }
+    .movie-poster {
+      width: 98%;
+      max-width: 170px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 0 auto 0.5rem auto;
+      box-shadow: 0 3px 15px #0007;
+      display: block;
+      background: #222;
+      animation: fadeinimg 0.6s cubic-bezier(.64,0,.37,1.18);
+    }
+    @keyframes fadeinimg {
+      0% {opacity: 0; transform: scale(1.06) translateY(16px);}
+      100% {opacity: 1; transform: scale(1) translateY(0);}
+    }
     .movie-title {
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 600;
       color: var(--primary);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.2rem;
+      margin-top: 0.3rem;
     }
     .movie-year {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       color: var(--muted);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
     .movie-desc {
-      font-size: 1.01rem;
-      margin-bottom: 0.25rem;
+      font-size: 1.04rem;
+      margin-bottom: 0.15rem;
       color: var(--text);
       line-height: 1.4;
+      margin-top: 0.2rem;
     }
     .details-modal {
       position: fixed;
@@ -110,22 +131,41 @@
       visibility: hidden;
       opacity: 0;
       transition: visibility 0s 0.2s, opacity 0.2s;
+      backface-visibility: hidden;
     }
     .details-modal.active {
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.2s;
+      transition: opacity 0.19s cubic-bezier(.79,0,.03,.95);
     }
     .details-content {
       background: var(--card);
-      padding: 2rem 2.5rem;
-      border-radius: 18px;
+      padding: 2rem 2.4rem 2.6rem 2.4rem;
+      border-radius: 20px;
       box-shadow: var(--shadow);
-      max-width: 420px;
+      max-width: 440px;
       color: var(--text);
       text-align: left;
       position: relative;
       border: 2px solid var(--primary);
+      animation: modalpop 0.45s cubic-bezier(.76,-0.23,.24,1.18);
+    }
+    @keyframes modalpop {
+      0% {transform: scale(0.91) translateY(42px) skewY(1.6deg);opacity: 0.2;}
+      100% {transform: scale(1) translateY(0) skewY(0);opacity: 1;}
+    }
+    .modal-poster {
+      width: 98%;
+      max-width: 170px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 7px;
+      margin: 0 auto 0.9rem auto;
+      display: block;
+      background: #222;
+      box-shadow: 0 2px 13px #0008;
+      animation: fadeinimg 0.45s;
+      margin-bottom: 1.4rem;
     }
     .close-btn {
       position: absolute;
@@ -137,6 +177,10 @@
       color: var(--accent);
       cursor: pointer;
       font-family: inherit;
+      transition: color 0.1s;
+    }
+    .close-btn:hover {
+      color: var(--primary);
     }
     footer {
       text-align: center;
@@ -148,9 +192,9 @@
       border-top: 1px solid #252525;
     }
     @media (max-width: 600px) {
-      header h1 { font-size: 1.55rem; }
-      .watchlist { gap: 1.2rem; }
-      .details-content {padding: 1.5rem 0.6rem;}
+      header h1 { font-size: 1.4rem; }
+      .watchlist { gap: 1.01rem; }
+      .details-content {padding: 1.09rem .3rem 1.3rem .3rem;}
     }
   </style>
 </head>
@@ -163,7 +207,7 @@
   </header>
   <main>
     <section style="max-width:800px;margin:0 auto;text-align:center;">
-      <p style="font-size:1.08rem;">A new threat emerges in the Marvel Cinematic Universe: <b>Doomsday</b>. Get ready by revisiting these key Marvel movies—each one builds the story, reveals essential characters, or lays groundwork for the ultimate showdown.</p>
+      <p style="font-size:1.11rem;">A new threat emerges in the Marvel Cinematic Universe: <b>Doomsday</b>. Get ready by revisiting these key Marvel movies—each one builds the story, reveals essential characters, and lays the groundwork for the ultimate showdown.<br><span style="font-size:0.97em;color:var(--muted);">(Click a movie for details and poster!)</span></p>
     </section>
     <div class="watchlist" id="watchlist">
       <!-- Movie cards injected here -->
@@ -180,68 +224,78 @@
     &copy; 2026 Avengers: Doomsday Watchlist | Crafted by Ajax
   </footer>
   <script>
-    // Marvel MCU Movie Watchlist (with Doomsday-relevant notes)
+    // Marvel MCU Movie Watchlist (with Doomsday-relevant notes and poster images)
     const movies = [
       {
         title: 'Avengers: Infinity War',
         year: 2018,
+        poster: 'https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg',
         desc: 'Thanos snaps half of life out of existence. Biggest cliffhanger in MCU, sets up everything post-Endgame.',
         details: 'Critical viewing to understand universal stakes and the heroes’ struggles against a cosmic-level threat.'
       },
       {
         title: 'Avengers: Endgame',
         year: 2019,
+        poster: 'https://image.tmdb.org/t/p/w500/ulzhLuWrPK07P1YkdWQLZnQh1JL.jpg',
         desc: 'The aftermath of Infinity War and the biggest superhero team-up battle ever.',
         details: 'This is the turning point for the future MCU timeline, with consequences echoing in Doomsday.'
       },
       {
         title: 'Eternals',
         year: 2021,
+        poster: 'https://image.tmdb.org/t/p/w500/b6qUu00iIIkXX13szFy7d0CyNcg.jpg',
         desc: 'Marvel’s cosmic myth expands. Ancient heroes watch for world-ending events.',
         details: 'Introduces Celestials—key to understanding universe-scale threats like Doomsday.'
       },
       {
         title: 'Doctor Strange in the Multiverse of Madness',
         year: 2022,
+        poster: 'https://image.tmdb.org/t/p/w500/9Gtg2DzBhmYamXBS1hKAhiwbBKS.jpg',
         desc: 'Multiverse chaos and dark magic raise existential threats.',
         details: 'Explores parallel worlds and dangers, likely relevant for Doomsday crossovers.'
       },
       {
         title: 'Guardians of the Galaxy Vol. 3',
         year: 2023,
+        poster: 'https://image.tmdb.org/t/p/w500/csP3gmHje6Q2qHbu36ct8ANn2Wh.jpg',
         desc: 'Cosmic Marvel continues; the team faces new enemies and risks.',
         details: 'Shows that universe-saving battles never end and hints at looming cosmic threats.'
       },
       {
         title: 'Marvel’s Avengers: Doomsday (upcoming)',
         year: 2027,
+        poster: 'https://i.ibb.co/XbF9F78/doomsdaymarvelfanposter.jpg',
         desc: 'Heroes assemble against a new apocalypse. Official synopsis TBA.',
-        details: 'This is the movie we’re waiting for!'  
+        details: 'This is the movie we’re waiting for! (Fan art shown if official not available.)'
       },
       {
         title: 'Thor: Love and Thunder',
         year: 2022,
+        poster: 'https://image.tmdb.org/t/p/w500/pIkRyD18kl4FhoCNQuWxWu5cBLM.jpg',
         desc: 'Gods face extinction. Cosmic threats grow.',
         details: 'Background for understanding multiversal and god-level conflicts.'
       },
       {
         title: 'Loki (Disney+ series)',
         year: 2021,
+        poster: 'https://image.tmdb.org/t/p/w500/gh2bmprLtUQ8oXCSluzfqaicyrm.jpg',
         desc: 'The God of Mischief meets the TVA and exposes timeline-ending dangers.',
         details: 'Essential for understanding multiversal timelines, Kang, and Doomsday mechanics.'
       },
       {
         title: 'Black Panther: Wakanda Forever',
         year: 2022,
+        poster: 'https://image.tmdb.org/t/p/w500/sv1xJUazXeYqALzczSZ3O6nkH75.jpg',
         desc: 'Wakanda and Atlantis—nations at risk in a world shaken by superhuman events.',
         details: 'Political and vibranium storylines that may play into Doomsday.'
       },
       {
         title: 'Secret Wars (upcoming)',
         year: 2028,
+        poster: 'https://i.ibb.co/c1VqF9N/secretwarsfanart.jpg',
         desc: 'Marvel’s next major crossover event—it all leads here.',
         details: 'Presumed aftermath/sequel to Doomsday. Confirmed details are scarce.'
-      },
+      }
     ];
     // Render cards
     const watchlistDiv = document.getElementById('watchlist');
@@ -249,7 +303,7 @@
       const card = document.createElement('div');
       card.className = 'movie-card';
       card.tabIndex = 0;
-      card.innerHTML = `<div class='movie-title'>${movie.title}</div><div class='movie-year'>${movie.year}</div><div class='movie-desc'>${movie.desc}</div>`;
+      card.innerHTML = `<img src='${movie.poster}' alt='${movie.title} Poster' class='movie-poster'/><div class='movie-title'>${movie.title}</div><div class='movie-year'>${movie.year}</div><div class='movie-desc'>${movie.desc}</div>`;
       card.addEventListener('click', () => openModal(idx));
       card.addEventListener('keydown', (e) => { if (e.key==='Enter' || e.key===' ') openModal(idx); });
       watchlistDiv.appendChild(card);
@@ -260,7 +314,7 @@
     const closeModal = document.getElementById('closeModal');
     function openModal(idx) {
       const movie = movies[idx];
-      modalInner.innerHTML = `<h2 style='color:var(--primary);margin-bottom:0.7rem;'>${movie.title} <span style='color:var(--accent);font-size:1rem;'>(${movie.year})</span></h2><p>${movie.desc}</p><hr style='border:0;border-top:1px solid #333;'> <p>${movie.details}</p>`;
+      modalInner.innerHTML = `<img src='${movie.poster}' alt='${movie.title} Poster' class='modal-poster'/><h2 style='color:var(--primary);margin-bottom:0.7rem;'>${movie.title} <span style='color:var(--accent);font-size:1rem;'>(${movie.year})</span></h2><p>${movie.desc}</p><hr style='border:0;border-top:1px solid #333;'> <p>${movie.details}</p>`;
       modal.classList.add('active');
     }
     closeModal.addEventListener('click', () => modal.classList.remove('active'));
