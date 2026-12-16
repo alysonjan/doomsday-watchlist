@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avengers // Earth's Mightiest Intelligence Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        marvel: {
+                            red: '#ED1D24',
+                            darkred: '#9F1239',
+                            blue: '#00539F',
+                            dark: '#0B0F19',
+                            card: '#111827',
+                            border: '#1F2937'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .hero-glow {
+            box-shadow: 0 0 35px -5px rgba(237, 29, 36, 0.25);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(237, 29, 36, 0.5);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4B5563;
+        }
+    </style>
+</head>
+<body class="bg-marvel-dark text-gray-100 font-sans min-h-screen selection:bg-marvel-red selection:text-white">
+
+    <!-- Top Security Header / Banner -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-marvel-red to-orange-600 flex items-center justify-center shadow-lg shadow-marvel-red/30">
+                    <i data-lucide="shield" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-black text-xl tracking-wider bg-gradient-to-r from-white via-gray-200 to-marvel-red bg-clip-text text-transparent">AVENGERS INITIATIVE</h1>
+                    <p class="text-xs text-gray-400 font-medium tracking-widest uppercase">S.H.I.E.L.D. Class-10 Dossiers</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <div class="flex items-center space-x-2 bg-gray-900/80 px-4 py-2 rounded-full border border-gray-800">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-xs font-mono text-gray-300">THREAT LEVEL: OMEGA</span>
+                </div>
+                <button onclick="openCompareModal()" class="flex items-center space-x-2 bg-marvel-red hover:bg-red-700 text-white px-4 py-2 rounded-xl font-medium text-sm transition-all shadow-lg shadow-marvel-red/20">
+                    <i data-lucide="swords" class="w-4 h-4"></i>
+                    <span>Battle Arena</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-marvel-red/10 via-transparent to-transparent pointer-events-none"></div>
+        <div class="text-center relative z-10 space-y-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-marvel-red/10 text-marvel-red border border-marvel-red/20 mb-2">
+                EARTH'S MIGHTIEST HEROES
+            </span>
+            <h2 class="font-display font-black text-4xl sm:text-6xl tracking-tight text-white max-w-4xl mx-auto leading-tight">
+                Superpowers, Dossiers & <span class="text-marvel-red text-glow">Combat Analytics</span>
+            </h2>
+            <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto font-normal">
+                Explore comprehensive intelligence reports, combat skill matrices, legendary weaponry, and origin breakdowns for humanity's greatest defenders.
+            </p>
+        </div>
+
+        <!-- Filters & Search Bar -->
+        <div class="mt-12 flex flex-col md:flex-row items-center justify-between gap-4 glass-panel p-4 rounded-2xl">
+            <div class="relative w-full md:w-96">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </span>
+                <input type="text" id="searchInput" oninput="filterHeroes()" placeholder="Search hero, power, weapon..." class="w-full pl-11 pr-4 py-3 bg-gray-900/90 border border-gray-800 rounded-xl text-gray-200 placeholder-gray-500 focus:outline-none focus:border-marvel-red text-sm transition-all">
+            </div>
+
+            <div class="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0" id="categoryFilters">
+                <button onclick="setCategory('all')" data-cat="all" class="category-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-marvel-red text-white shadow-lg shadow-marvel-red/25">All Heroes</button>
+                <button onclick="setCategory('Tech')" data-cat="Tech" class="category-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all bg-gray-900 text-gray-400 hover:text-white hover:bg-gray-800 border border-gray-800">Tech & Armor</button>
+                <button onclick="setCategory('Cosmic')" data-cat="Cosmic" class="category-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all bg-gray-900 text-gray-400 hover:text-white hover:bg-gray-800 border border-gray-800">Cosmic & Gods</button>
+                <button onclick="setCategory('Super Soldier')" data-cat="Super Soldier" class="category-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all bg-gray-900 text-gray-400 hover:text-white hover:bg-gray-800 border border-gray-800">Super Soldier</button>
+                <button onclick="setCategory('Mystic')" data-cat="Mystic" class="category-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all bg-gray-900 text-gray-400 hover:text-white hover:bg-gray-800 border border-gray-800">Mystic & Magic</button>
+                <button onclick="setCategory('Stealth')" data-cat="Stealth" class="category-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all bg-gray-900 text-gray-400 hover:text-white hover:bg-gray-800 border border-gray-800">Stealth & Espionage</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Hero Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+        <div id="heroGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dynamically populated via JS -->
+        </div>
+
+        <div id="noResults" class="hidden text-center py-20">
+            <i data-lucide="alert-triangle" class="w-12 h-12 text-gray-500 mx-auto mb-4"></i>
+            <h3 class="text-xl font-bold text-white">No Avengers Found</h3>
+            <p class="text-gray-400 text-sm mt-1">Try adjusting your search query or category filter.</p>
+        </div>
+    </main>
+
+    <!-- Hero Detail Modal -->
+    <div id="heroModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-gray-900 border border-gray-800 w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto" id="modalContainer">
+            <button onclick="closeHeroModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-gray-800/80 hover:bg-gray-700 text-white flex items-center justify-center transition-all">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modalContent">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Battle Arena / Compare Modal -->
+    <div id="compareModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-gray-900 border border-gray-800 w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl relative p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h3 class="font-display font-black text-2xl text-white">Avengers Combat Arena</h3>
+                    <p class="text-gray-400 text-xs">Side-by-side power index comparison</p>
+                </div>
+                <button onclick="closeCompareModal()" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-gray-700 text-white flex items-center justify-center transition-all">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Select Hero Alpha</label>
+                    <select id="hero1Select" onchange="updateComparison()" class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-marvel-red">
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Select Hero Beta</label>
+                    <select id="hero2Select" onchange="updateComparison()" class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-marvel-red">
+                    </select>
+                </div>
+            </div>
+
+            <div id="comparisonResults" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Comparison cards -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800/80 bg-gray-950/60 py-8 text-center text-xs text-gray-500">
+        <p>S.H.I.E.L.D. Secure Terminal // Avengers Intelligence Grid &copy; 2026. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        const heroes = [
+            {
+                id: "iron-man",
+                name: "Iron Man",
+                realName: "Tony Stark",
+                category: "Tech",
+                image: "https://images.unsplash.com/photo-1635863138275-d9b33297f50b?q=80&w=1000&auto=format&fit=crop",
+                tagline: "Genius, Billionaire, Playboy, Philanthropist",
+                description: "Industrialist Tony Stark created a marvel of high-tech armored weaponry to save his life and now defends the world using cutting-edge nanotechnology and repulsor tech.",
+                stats: { strength: 85, intelligence: 100, speed: 90, combat: 85 },
+                powers: ["Powered Armor Suit", "Nanotech Generation", "Repulsor Rays & Lasers", "JARVIS / FRIDAY AI Tactical Support"],
+                weaponry: ["Mark LXXXV Armor", "Unibeam Cannon", "Smart Missiles", "Energy Shields"],
+                status: "Active // Level 10 Clearance"
+            },
+            {
+                id: "thor",
+                name: "Thor Odinson",
+                realName: "Thor Odinson",
+                category: "Cosmic",
+                image: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=1000&auto=format&fit=crop",
+                tagline: "God of Thunder & Crown Prince of Asgard",
+                description: "The Asgardian God of Thunder commands weather, lightning, and storms with Mjolnir and Stormbreaker, possessing centuries of warrior experience.",
+                stats: { strength: 100, intelligence: 80, speed: 95, combat: 98 },
+                powers: ["Godlike Strength & Durability", "Electro-Kinesis & Storm Control", "Flight via Mjolnir / Stormbreaker", "Asgardian Longevity"],
+                weaponry: ["Mjolnir", "Stormbreaker", "Asgardian Armor"],
+                status: "Active // Level 10 Clearance"
+            },
+            {
+                id: "captain-america",
+                name: "Captain America",
+                realName: "Steve Rogers",
+                category: "Super Soldier",
+                image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?q=80&w=1000&auto=format&fit=crop",
+                tagline: "First Avenger & Master Tactician",
+                description: "Enhanced to the absolute peak of human physical perfection by the Super Soldier serum, Steve Rogers leads with uncompromising moral fortitude and shield combat mastery.",
+                stats: { strength: 88, intelligence: 85, speed: 85, combat: 100 },
+                powers: ["Peak Human Conditioning", "Advanced Regeneration", "Master Martial Artist", "Tactical Genius"],
+                weaponry: ["Vibranium-Alloy Shield", "Advanced Tactical Gear"],
+                status: "Active // Level 10 Clearance"
+            },
+            {
+                id: "hulk",
+                name: "The Hulk",
+                realName: "Dr. Bruce Banner",
+                category: "Cosmic",
+                image: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?q=80&w=1000&auto=format&fit=crop",
+                tagline: "The Strongest One There Is",
+                description: "Exposed to intense gamma radiation, brilliant physicist Bruce Banner transforms into a colossal green behemoth whose strength scales infinitely with rage.",
+                stats: { strength: 100, intelligence: 95, speed: 80, combat: 85 },
+                powers: ["Limitless Gamma Strength", "Instantaneous Regeneration", "Jump Propulsion", "Gamma Burst Shockwaves"],
+                weaponry: ["Pure Raw Power", "Gladiator Armor & War Hammer"],
+                status: "Active // Level 10 Clearance"
+            },
+            {
+                id: "scarlet-witch",
+                name: "Scarlet Witch",
+                realName: "Wanda Maximoff",
+                category: "Mystic",
+                image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1000&auto=format&fit=crop",
+                tagline: "Master of Chaos Magic",
+                description: "Wielding unprecedented Chaos Magic and telekinetic mastery, Wanda can manipulate reality, warp probability, and project devastating hex energy.",
+                stats: { strength: 95, intelligence: 90, speed: 90, combat: 95 },
+                powers: ["Chaos Magic & Reality Warping", "Telekinesis & Telepathy", "Energy Forcefields", "Mind Control & Illusions"],
+                weaponry: ["Hex Bolts", "Darkhold Knowledge"],
+                status: "Active // Omega Threat Level"
+            },
+            {
+                id: "black-widow",
+                name: "Black Widow",
+                realName: "Natasha Romanoff",
+                category: "Stealth",
+                image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop",
+                tagline: "Master Spy & Lethal Assassin",
+                description: "Trained from childhood in the Red Room, Natasha is a world-class martial artist, expert marksman, and master of espionage.",
+                stats: { strength: 75, intelligence: 90, speed: 85, combat: 98 },
+                powers: ["Expert Espionage & Interrogation", "Master Acrobat & Martial Artist", "Peak Human Agility", "Multilingual Tactician"],
+                weaponry: ["Widow's Bite Electro-Stunners", "Dual Batons", "Advanced Firearms"],
+                status: "Active // Level 9 Clearance"
+            },
+            {
+                id: "doctor-strange",
+                name: "Doctor Strange",
+                realName: "Stephen Strange",
+                category: "Mystic",
+                image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1000&auto=format&fit=crop",
+                tagline: "Master of the Mystic Arts & Sorcerer Supreme",
+                description: "Former neurosurgeon Stephen Strange guards Earth's dimension against mystical threats using ancient spells, relics, and the Cloak of Levitation.",
+                stats: { strength: 80, intelligence: 98, speed: 95, combat: 92 },
+                powers: ["Mastery of Mystic Arts", "Interdimensional Portals", "Time Manipulation (via Relics)", "Astral Projection"],
+                weaponry: ["Cloak of Levitation", "Book of Vishanti", "Wand of Watoomb"],
+                status: "Active // Level 10 Clearance"
+            },
+            {
+                id: "black-panther",
+                name: "Black Panther",
+                realName: "T'Challa",
+                category: "Tech",
+                image: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=1000&auto=format&fit=crop",
+                tagline: "King of Wakanda",
+                description: "Blessed with the heart-shaped herb and protected by kinetic-absorbing vibranium weave, T'Challa is protector and monarch of the technologically advanced nation of Wakanda.",
+                stats: { strength: 88, intelligence: 94, speed: 90, combat: 96 },
+                powers: ["Enhanced Panther Reflexes", "Vibranium Absorption Suit", "Master Tactician & King", "Wakandan Technology Access"],
+                weaponry: ["Vibranium Habit Habit", "Kimoyo Beads", "Energy Daggers"],
+                status: "Active // Level 10 Clearance"
+            },
+            {
+                id: "spider-man",
+                name: "Spider-Man",
+                realName: "Peter Parker",
+                category: "Super Soldier",
+                image: "https://images.unsplash.com/photo-1604200213928-ba3cf4fc8436?q=80&w=1000&auto=format&fit=crop",
+                tagline: "Your Friendly Neighborhood Hero",
+                description: "Bitten by a radioactive spider, Peter Parker gained proportional spider strength, wall-crawling agility, and a precognitive spider-sense.",
+                stats: { strength: 90, intelligence: 96, speed: 94, combat: 90 },
+                powers: ["Proportional Spider Strength", "Spider-Sense Pre-Cognition", "Wall-Crawling Agility", "Accelerated Metabolism"],
+                weaponry: ["Web-Shooters", "Iron Spider Nanotech Suit"],
+                status: "Active // Level 8 Clearance"
+            }
+        ];
+
+        let currentCategory = 'all';
+
+        function renderHeroes(list) {
+            const grid = document.getElementById('heroGrid');
+            const noResults = document.getElementById('noResults');
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            list.forEach(hero => {
+                const card = document.createElement('div');
+                card.className = "glass-panel rounded-3xl overflow-hidden group hover:border-marvel-red/50 transition-all duration-300 flex flex-col justify-between hero-glow";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="${hero.image}" alt="${hero.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/85 backdrop-blur-md text-gray-200 border border-gray-700">
+                                ${hero.category}
+                            </span>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <h3 class="font-display font-black text-2xl text-white group-hover:text-marvel-red transition-colors">${hero.name}</h3>
+                                <p class="text-xs text-gray-300 font-medium">${hero.tagline}</p>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <p class="text-sm text-gray-400 line-clamp-2">${hero.description}</p>
+                            
+                            <!-- Stats Preview -->
+                            <div class="space-y-2 pt-2 border-t border-gray-800/80">
+                                <div class="flex justify-between text-xs font-semibold">
+                                    <span class="text-gray-400">COMBAT EFFECTIVENESS</span>
+                                    <span class="text-marvel-red font-mono">${Math.round((hero.stats.strength + hero.stats.intelligence + hero.stats.speed + hero.stats.combat) / 4)}%</span>
+                                </div>
+                                <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-marvel-red to-orange-500 h-full rounded-full" style="width: ${Math.round((hero.stats.strength + hero.stats.intelligence + hero.stats.speed + hero.stats.combat) / 4)}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openHeroModal('${hero.id}')" class="w-full py-3 bg-gray-800/80 hover:bg-marvel-red text-white font-semibold rounded-xl text-sm transition-all flex items-center justify-center space-x-2 shadow-lg">
+                            <span>View Full Dossier</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === cat) {
+                    btn.className = "category-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-marvel-red text-white shadow-lg shadow-marvel-red/25";
+                } else {
+                    btn.className = "category-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all bg-gray-900 text-gray-400 hover:text-white hover:bg-gray-800 border border-gray-800";
+                }
+            });
+            filterHeroes();
+        }
+
+        function filterHeroes() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = heroes.filter(hero => {
+                const matchesCat = currentCategory === 'all' || hero.category === currentCategory;
+                const matchesQuery = hero.name.toLowerCase().includes(query) || 
+                                     hero.realName.toLowerCase().includes(query) || 
+                                     hero.tagline.toLowerCase().includes(query) ||
+                                     hero.powers.some(p => p.toLowerCase().includes(query)) ||
+                                     hero.weaponry.some(w => w.toLowerCase().includes(query));
+                return matchesCat && matchesQuery;
+            });
+            renderHeroes(filtered);
+        }
+
+        function openHeroModal(heroId) {
+            const hero = heroes.find(h => h.id === heroId);
+            if (!hero) return;
+
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="relative h-72 sm:h-96">
+                    <img src="${hero.image}" alt="${hero.name}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-marvel-red text-white">${hero.category}</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-gray-800 text-gray-300 border border-gray-700">${hero.status}</span>
+                        </div>
+                        <h2 class="font-display font-black text-3xl sm:text-4xl text-white">${hero.name}</h2>
+                        <p class="text-gray-300 text-sm font-medium">Real Name: <span class="text-white">${hero.realName}</span> // "${hero.tagline}"</p>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Classified Intelligence Brief</h4>
+                        <p class="text-gray-300 text-sm leading-relaxed">${hero.description}</p>
+                    </div>
+
+                    <!-- Power Stats Matrix -->
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Power & Combat Index</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-gray-800/50 p-4 rounded-xl border border-gray-800">
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="text-gray-300">Strength</span>
+                                    <span class="text-marvel-red font-mono">${hero.stats.strength}%</span>
+                                </div>
+                                <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-marvel-red h-full rounded-full" style="width: ${hero.stats.strength}%"></div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-800/50 p-4 rounded-xl border border-gray-800">
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="text-gray-300">Intelligence</span>
+                                    <span class="text-blue-500 font-mono">${hero.stats.intelligence}%</span>
+                                </div>
+                                <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-blue-500 h-full rounded-full" style="width: ${hero.stats.intelligence}%"></div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-800/50 p-4 rounded-xl border border-gray-800">
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="text-gray-300">Speed</span>
+                                    <span class="text-emerald-500 font-mono">${hero.stats.speed}%</span>
+                                </div>
+                                <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-full rounded-full" style="width: ${hero.stats.speed}%"></div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-800/50 p-4 rounded-xl border border-gray-800">
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="text-gray-300">Combat Skill</span>
+                                    <span class="text-amber-500 font-mono">${hero.stats.combat}%</span>
+                                </div>
+                                <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-amber-500 h-full rounded-full" style="width: ${hero.stats.combat}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Superpowers & Weaponry -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Superpowers & Abilities</h4>
+                            <ul class="space-y-2">
+                                ${hero.powers.map(p => `<li class="flex items-center space-x-2 text-sm text-gray-200 bg-gray-800/40 px-3 py-2 rounded-lg border border-gray-800"><i data-lucide="zap" class="w-4 h-4 text-marvel-red flex-shrink-0"></i><span>${p}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Legendary Weaponry</h4>
+                            <ul class="space-y-2">
+                                ${hero.weaponry.map(w => `<li class="flex items-center space-x-2 text-sm text-gray-200 bg-gray-800/40 px-3 py-2 rounded-lg border border-gray-800"><i data-lucide="shield-check" class="w-4 h-4 text-blue-400 flex-shrink-0"></i><span>${w}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const modal = document.getElementById('heroModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div > div').classList.remove('scale-95');
+            }, 10);
+            lucide.createIcons();
+        }
+
+        function closeHeroModal() {
+            const modal = document.getElementById('heroModal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('div > div').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function openCompareModal() {
+            const sel1 = document.getElementById('hero1Select');
+            const sel2 = document.getElementById('hero2Select');
+            sel1.innerHTML = '';
+            sel2.innerHTML = '';
+
+            heroes.forEach((h, idx) => {
+                sel1.innerHTML += `<option value="${h.id}">${h.name}</option>`;
+                sel2.innerHTML += `<option value="${h.id}" ${idx === 1 ? 'selected' : ''}>${h.name}</option>`;
+            });
+
+            updateComparison();
+            const modal = document.getElementById('compareModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            lucide.createIcons();
+        }
+
+        function closeCompareModal() {
+            const modal = document.getElementById('compareModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function updateComparison() {
+            const id1 = document.getElementById('hero1Select').value;
+            const id2 = document.getElementById('hero2Select').value;
+            const h1 = heroes.find(h => h.id === id1);
+            const h2 = heroes.find(h => h.id === id2);
+
+            if (!h1 || !h2) return;
+
+            const container = document.getElementById('comparisonResults');
+            container.innerHTML = `
+                <!-- Hero 1 -->
+                <div class="bg-gray-800/50 p-6 rounded-2xl border border-gray-800 space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <img src="${h1.image}" alt="${h1.name}" class="w-16 h-16 rounded-xl object-cover">
+                        <div>
+                            <h4 class="font-display font-black text-xl text-white">${h1.name}</h4>
+                            <p class="text-xs text-marvel-red font-semibold">${h1.category}</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3 pt-2">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-400">Strength</span>
+                                <span class="text-white font-mono">${h1.stats.strength}%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                                <div class="bg-marvel-red h-full rounded-full" style="width: ${h1.stats.strength}%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-400">Intelligence</span>
+                                <span class="text-white font-mono">${h1.stats.intelligence}%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                                <div class="bg-blue-500 h-full rounded-full" style="width: ${h1.stats.intelligence}%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-400">Speed</span>
+                                <span class="text-white font-mono">${h1.stats.speed}%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                                <div class="bg-emerald-500 h-full rounded-full" style="width: ${h1.stats.speed}%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-400">Combat Skill</span>
+                                <span class="text-white font-mono">${h1.stats.combat}%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                                <div class="bg-amber-500 h-full rounded-full" style="width: ${h1.stats.combat}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero 2 -->
+                <div class="bg-gray-800/50 p-6 rounded-2xl border border-gray-800 space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <img src="${h2.image}" alt="${h2.name}" class="w-16 h-16 rounded-xl object-cover">
+                        <div>
+                            <h4 class="font-display font-black text-xl text-white">${h2.name}</h4>
+                            <p class="text-xs text-marvel-red font-semibold">${h2.category}</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3 pt-2">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-400">Strength</span>
+                                <span class="text-white font-mono">${h2.stats.strength}%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                                <div class="bg-marvel-red h-full rounded-full" style="width: ${h2.stats.strength}%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-400">Intelligence</span>
+                                <span class="text-white font-mono">${h2.stats.intelligence}%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                                <div class="bg-blue-500 h-full rounded-full" style="width: ${h2.stats.intelligence}%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-400">Speed</span>
+                                <span class="text-white font-mono">${h2.stats.speed}%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                                <div class="bg-emerald-500 h-full rounded-full" style="width: ${h2.stats.speed}%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-400">Combat Skill</span>
+                                <span class="text-white font-mono">${h2.stats.combat}%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                                <div class="bg-amber-500 h-full rounded-full" style="width: ${h2.stats.combat}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize App
+        renderHeroes(heroes);
+    </script>
+</body>
+</html>
